@@ -1,0 +1,196 @@
+.listContainer {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+  margin-top: 2rem;
+}
+
+.listHeader {
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 2px solid #f0f0f0;
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+  color: white;
+}
+
+.headerIcon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.listTitle {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.listSubtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.count {
+  margin-right: auto;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  min-width: 50px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.listBody {
+  padding: 1.5rem;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.historyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.historyCard {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 1rem;
+  border-right: 4px solid var(--success);
+  transition: all 0.3s ease;
+}
+
+.historyCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.checkIcon {
+  color: var(--success);
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.patientInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.patientName {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.patientPhone {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.cardFooter {
+  padding-top: 0.75rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.completedTime {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  display: block;
+}
+
+.showMore {
+  text-align: center;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* Scrollbar styling */
+.listBody::-webkit-scrollbar {
+  width: 6px;
+}
+
+.listBody::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.listBody::-webkit-scrollbar-thumb {
+  background: var(--text-light);
+  border-radius: 10px;
+}
+
+.listBody::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .historyGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .listHeader {
+    padding: 1.25rem;
+  }
+  
+  .listTitle {
+    font-size: 1.1rem;
+  }
+  
+  .listSubtitle {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .listHeader {
+    padding: 1rem;
+  }
+  
+  .headerIcon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  .listTitle {
+    font-size: 1rem;
+  }
+  
+  .count {
+    padding: 0.4rem 0.8rem;
+    font-size: 1rem;
+    min-width: 40px;
+  }
+  
+  .listBody {
+    padding: 1rem;
+    max-height: 300px;
+  }
+}

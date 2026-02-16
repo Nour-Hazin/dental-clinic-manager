@@ -1,0 +1,215 @@
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border-right: 4px solid var(--primary);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.avatarSmall {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.headerInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.patientName {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: white;
+}
+
+.badge.scheduled {
+  background: var(--upcoming);
+}
+
+.badge.walkin {
+  background: var(--waiting);
+}
+
+.badge.emergency {
+  background: var(--emergency);
+}
+
+.cardBody {
+  margin-bottom: 1rem;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.icon {
+  color: var(--primary);
+  font-size: 0.9rem;
+  width: 16px;
+  flex-shrink: 0;
+}
+
+.infoText {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardActions {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.actionButton {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.moveButton {
+  background: var(--waiting);
+  color: white;
+}
+
+.moveButton:hover {
+  background: #e67e22;
+  transform: translateY(-1px);
+}
+
+.startButton {
+  background: var(--current);
+  color: white;
+}
+
+.startButton:hover {
+  background: #229954;
+  transform: translateY(-1px);
+}
+
+.cancelButton {
+  background: #e0e0e0;
+  color: #666;
+  flex: 0 0 auto;
+  padding: 0.6rem;
+}
+
+.cancelButton:hover {
+  background: var(--danger);
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Type-specific border colors */
+.card.scheduled {
+  border-right-color: var(--upcoming);
+}
+
+.card.scheduled .avatarSmall {
+  background: linear-gradient(135deg, var(--upcoming) 0%, #2980b9 100%);
+}
+
+.card.scheduled .icon {
+  color: var(--upcoming);
+}
+
+.card.walkin {
+  border-right-color: var(--waiting);
+}
+
+.card.walkin .avatarSmall {
+  background: linear-gradient(135deg, var(--waiting) 0%, #e67e22 100%);
+}
+
+.card.walkin .icon {
+  color: var(--waiting);
+}
+
+.card.emergency {
+  border-right-color: var(--emergency);
+  background: var(--emergency-light);
+}
+
+.card.emergency .avatarSmall {
+  background: linear-gradient(135deg, var(--emergency) 0%, #c0392b 100%);
+}
+
+.card.emergency .icon {
+  color: var(--emergency);
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .card {
+    padding: 1rem;
+  }
+  
+  .patientName {
+    font-size: 1rem;
+  }
+  
+  .actionButton {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .moveButton,
+  .startButton {
+    gap: 0.25rem;
+  }
+  
+  .moveButton svg,
+  .startButton svg {
+    display: none;
+  }
+}
